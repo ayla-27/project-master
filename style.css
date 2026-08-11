@@ -1,0 +1,560 @@
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #ffffff;
+    color: #4a5568;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: #ffffff;
+    padding: 0 24px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+}
+
+.header-inner {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-left a {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #64748b;
+    letter-spacing: 0.01em;
+    transition: color 0.2s ease;
+}
+
+.nav-left a:hover {
+    color: #1c274c;
+}
+
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #1c274c;
+}
+
+.btn-purchase-header {
+    background: #1c274c;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+
+.btn-purchase-header:hover {
+    background: #fff;
+    transform: translateY(-1px);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #1c274c;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  background: #ffffff;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 60px;
+  gap: 40px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 55%, #eef1fb 100%);
+  border-radius: 12px;
+}
+
+/* Left content */
+.hero-content {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 34px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #14183a;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #6b7280;
+  margin-bottom: 32px;
+  max-width: 420px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.btn {
+  padding: 14px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: #1c2260;
+  color: #fff;
+}
+.btn-primary:hover { background: #141950; }
+
+.btn-secondary {
+  background: #fff;
+  color: #1c2260;
+  border: 1.5px solid #1c2260;
+}
+.btn-secondary:hover { background: #f4f5fb; }
+
+/* Right illustration */
+.hero-art {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 380px;
+}
+
+.art-blob {
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  background: #eef1fb;
+  border-radius: 50%;
+  transform: translate(-42%);
+  z-index: 0;
+  right: -160px;
+}
+
+.art-scene {
+  position: relative;
+  z-index: 2;
+  width: 450px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 24px;
+  }
+  .hero-content { max-width: 100%; }
+  .hero-content p { margin-left: auto; margin-right: auto; }
+  .hero-buttons { justify-content: center; }
+}
+
+
+/* --- Uniform image slot (used everywhere: hero, feature-light, feature-alt) --- */
+.hero-image,
+.feature-light-image,
+.feature-alt-image {
+    flex: 1 1 50%;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-image {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-image img,
+.feature-light-image img,
+.feature-alt-image img {
+    max-width: 90%;
+    max-height: 90%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ============================================================
+   FEATURE — Light, Fast & Powerful
+   ============================================================ */
+.feature-light {
+    padding: 100px 0;
+    background: #ffffff;
+}
+
+.feature-light .container {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+}
+
+.feature-light-content {
+    flex: 1 1 50%;
+}
+
+.feature-light-content h2 {
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: #182238;
+    margin-bottom: 16px;
+}
+
+.feature-light-content>p {
+    font-size: 0.875rem;
+    color: #64748b;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    max-width: 440px;
+}
+
+.feature-cards {
+    display: flex;
+    gap: 0px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    flex: 1 1 160px;
+}
+
+.feature-card .icon {
+    width: 38px;
+    height: 38px;
+    background: #eef2fb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    color: #1c274c;
+    font-size: 1rem;
+}
+
+.feature-card h4 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #182238;
+    margin-bottom: 6px;
+}
+
+.feature-card p {
+    font-size: 0.8125rem;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   FEATURE — image left, text right (x3)
+   ============================================================ */
+.feature-alt {
+    padding: 50px 0;
+    background: #ffffff;
+}
+
+.feature-alt .container {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+}
+
+.feature-alt-content {
+    flex: 1 1 50%;
+}
+
+.feature-alt-content h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: #182238;
+    margin-bottom: 5px;
+}
+
+.feature-alt-content p {
+    font-size: 0.975rem;
+    color: #64748b;
+    line-height: 1.8;
+    max-width: 400px;
+    margin-bottom: 20px;
+}
+
+.feature-alt-image {
+    aspect-ratio: 4 / 3;
+}
+
+.feature-alt-image img {
+    max-width: 400px !important;
+    max-height: 260px !important;
+    width: auto !important;
+    height: auto !important;
+}
+
+
+/* ============================================================
+   PRICING
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+/* ===== Pricing Section ===== */
+.pricing-section {
+  position: relative;
+  background: #ffffff;
+}
+
+.wave-svg {
+  display: block;
+  width: 100%;
+  height: 90px;
+}
+
+.price-content {
+  background: #eef1fb;
+  text-align: center;
+  padding: 40px 20px 80px;
+  margin-top: -1px;
+}
+
+.price-content h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #14183a;
+  margin-bottom: 20px;
+}
+
+.price-content p {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #8890b5;
+}
+
+.price-box {
+  margin-top: 50px;
+}
+
+.price-amount {
+  font-size: 42px;
+  font-weight: 700;
+  color: #14183a;
+}
+
+.price-label {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+  margin-bottom: 40px;
+}
+
+.price-tagline {
+  font-size: 13px;
+  color: #8890b5;
+  margin-bottom: 16px;
+}
+
+.btn-purchase {
+  padding: 14px 30px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #1c2260;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.btn-purchase:hover { background: #141950; }
+
+/* ===== Footer ===== */
+.site-footer {
+  background: #dfe3f5;
+  padding: 30px 60px;
+}
+
+.footer-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-copyright {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.footer-brand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  font-weight: 700;
+  color: #1c2260;
+}
+
+.btn-purchase-small {
+  margin-left: auto;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #1c2260;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.btn-purchase-small:hover { background: #141950; }
+
+.footer-divider {
+  border: none;
+  border-top: 1px solid #c7cdec;
+  margin: 24px 0;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  color: #4b5170;
+  text-decoration: none;
+}
+.footer-links a:hover { color: #1c2260; }
+
+.footer-social {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-social a {
+  color: #4b5170;
+  display: flex;
+  align-items: center;
+}
+.footer-social a:hover { color: #1c2260; }
+
+@media (max-width: 700px) {
+  .footer-top { flex-direction: column; gap: 12px; }
+  .footer-brand { order: -1; }
+  .footer-bottom { flex-direction: column; gap: 16px; }
+}
